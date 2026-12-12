@@ -1,0 +1,22 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Restore NuGet packages
+        run: dotnet restore StorySpoilerRegularExam.sln
+      - name: Build solution
+        run: dotnet build StorySpoilerRegularExam.sln --no-restore --configuration Release
+      - name: Run all tests
+        run: dotnet test StorySpoilerRegularExam.sln --no-build --configuration Release --verbosity normal
